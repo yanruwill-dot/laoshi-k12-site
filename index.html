@@ -1,0 +1,976 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>老帅教育 K12</title>
+  <style>
+    :root {
+      --ink: #071a36;
+      --muted: #637797;
+      --blue: #1f72ff;
+      --blue-deep: #0a59f0;
+      --mint: #23c690;
+      --violet: #8c55ff;
+      --line: rgba(255, 255, 255, 0.72);
+      --glass: rgba(255, 255, 255, 0.42);
+      --shadow: 0 24px 70px rgba(68, 116, 205, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 82% 13%, rgba(53, 131, 255, 0.26), transparent 26%),
+        radial-gradient(circle at 18% 6%, rgba(255, 255, 255, 0.92), transparent 28%),
+        linear-gradient(145deg, #eef6ff 0%, #dfeeff 45%, #f6fbff 100%);
+      color: var(--ink);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      letter-spacing: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .page {
+      position: relative;
+      width: min(100%, 1280px);
+      min-height: 100vh;
+      margin: 0 auto;
+      overflow: hidden;
+      padding: 20px 48px 52px;
+      border-radius: 0 0 28px 28px;
+    }
+
+    .page::before,
+    .page::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+    }
+
+    .page::before {
+      inset: 0;
+      background:
+        linear-gradient(115deg, transparent 0 56%, rgba(255, 255, 255, 0.42) 56.2% 56.4%, transparent 56.7%),
+        linear-gradient(160deg, transparent 0 72%, rgba(36, 113, 255, 0.14) 72.2% 72.5%, transparent 72.8%);
+      opacity: 0.8;
+    }
+
+    .page::after {
+      width: 520px;
+      height: 520px;
+      right: -140px;
+      bottom: -150px;
+      background: radial-gradient(circle, rgba(30, 111, 255, 0.18), transparent 64%);
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      border: 1px solid var(--line);
+      border-radius: 31px;
+      background: rgba(255, 255, 255, 0.36);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 20px 45px rgba(72, 118, 199, 0.1);
+      backdrop-filter: blur(24px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 24px;
+      font-weight: 900;
+      color: #0a1b35;
+      white-space: nowrap;
+    }
+
+    .logo {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background:
+        radial-gradient(circle at 34% 30%, #8ed4ff 0 9%, transparent 10%),
+        linear-gradient(135deg, #5dabff, #1468ff);
+      color: #fff;
+      font-size: 25px;
+      box-shadow: 0 12px 28px rgba(34, 110, 255, 0.32);
+    }
+
+    .links {
+      display: flex;
+      align-items: center;
+      gap: clamp(24px, 4.8vw, 68px);
+      margin-left: 24px;
+      color: #15253d;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .links a {
+      position: relative;
+      padding: 25px 0;
+    }
+
+    .links a.active::after {
+      content: "";
+      position: absolute;
+      left: 5px;
+      right: 5px;
+      bottom: 0;
+      height: 3px;
+      border-radius: 99px;
+      background: var(--blue);
+      box-shadow: 0 0 18px rgba(31, 114, 255, 0.65);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .icon-btn,
+    .round-arrow {
+      border: 1px solid rgba(255, 255, 255, 0.84);
+      background: rgba(255, 255, 255, 0.42);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #193154;
+    }
+
+    .login {
+      min-width: 98px;
+      height: 42px;
+      border: 0;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #4997ff, #0967ff);
+      color: #fff;
+      font-weight: 900;
+      box-shadow: 0 12px 30px rgba(16, 102, 255, 0.32);
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: 47% 53%;
+      align-items: center;
+      min-height: 500px;
+      padding: 50px 0 24px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 17px 8px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.42);
+      color: #607596;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #89d6ff, #2679ff 68%);
+      box-shadow: 0 0 18px rgba(35, 119, 255, 0.8);
+    }
+
+    h1 {
+      margin: 28px 0 18px;
+      font-size: clamp(56px, 7vw, 78px);
+      line-height: 1;
+      font-weight: 950;
+      letter-spacing: 0;
+    }
+
+    h1 span {
+      color: var(--blue);
+    }
+
+    .headline {
+      margin: 0;
+      color: #071a36;
+      font-size: clamp(24px, 2.6vw, 30px);
+      line-height: 1.38;
+      font-weight: 900;
+    }
+
+    .lead {
+      width: min(430px, 100%);
+      margin: 22px 0 38px;
+      color: #657997;
+      font-size: 17px;
+      line-height: 1.75;
+      font-weight: 700;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .primary,
+    .secondary {
+      height: 54px;
+      min-width: 178px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #61a7ff, #0868ff);
+      color: #fff;
+      box-shadow: 0 18px 36px rgba(13, 104, 255, 0.34);
+    }
+
+    .primary .small-arrow {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      font-size: 18px;
+    }
+
+    .secondary {
+      background: rgba(255, 255, 255, 0.43);
+      color: #263852;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(18px);
+    }
+
+    .scene {
+      position: relative;
+      min-height: 410px;
+      perspective: 900px;
+    }
+
+    .glass-k12 {
+      position: absolute;
+      right: 104px;
+      top: 56px;
+      width: 354px;
+      height: 222px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 58px 28px 58px 28px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.5), rgba(172, 217, 255, 0.22)),
+        linear-gradient(120deg, transparent 45%, rgba(255, 255, 255, 0.7) 47%, transparent 52%);
+      box-shadow:
+        inset 0 0 28px rgba(255, 255, 255, 0.78),
+        0 24px 60px rgba(35, 112, 231, 0.22);
+      transform: rotate(-2deg);
+    }
+
+    .glass-k12 strong {
+      color: #297dff;
+      font-size: 88px;
+      line-height: 1;
+      font-weight: 950;
+      letter-spacing: 0;
+      text-shadow:
+        0 4px 0 #71b5ff,
+        0 16px 26px rgba(13, 101, 255, 0.35),
+        -1px -1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .book-stack {
+      position: absolute;
+      right: 28px;
+      bottom: 62px;
+      width: 290px;
+      height: 126px;
+    }
+
+    .book {
+      position: absolute;
+      right: 0;
+      width: 260px;
+      height: 42px;
+      border: 1px solid rgba(255, 255, 255, 0.68);
+      border-radius: 7px 14px 14px 7px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.66), rgba(49, 116, 255, 0.22));
+      box-shadow: 0 15px 28px rgba(27, 105, 240, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transform: skewX(-7deg);
+    }
+
+    .book.one {
+      bottom: 66px;
+      background: linear-gradient(180deg, #eaf5ff, #95c5ff);
+    }
+
+    .book.two {
+      bottom: 34px;
+      width: 285px;
+      background: linear-gradient(180deg, #a8d0ff, #2473ff);
+    }
+
+    .book.three {
+      bottom: 5px;
+      width: 300px;
+      background: linear-gradient(180deg, #b9fbef, #22ccbb);
+    }
+
+    .cap {
+      position: absolute;
+      right: 110px;
+      bottom: 136px;
+      width: 140px;
+      height: 58px;
+      transform: rotate(6deg);
+    }
+
+    .cap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50% 50% 44% 44%;
+      background: linear-gradient(135deg, #58a6ff, #0f65fa);
+      box-shadow: 0 20px 30px rgba(23, 100, 237, 0.24), inset 0 10px 16px rgba(255, 255, 255, 0.38);
+      transform: perspective(160px) rotateX(56deg);
+    }
+
+    .cap::after {
+      content: "";
+      position: absolute;
+      left: 17px;
+      top: 5px;
+      width: 116px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #64afff, #0a62f2);
+      transform: skewX(-24deg) rotate(-2deg);
+      box-shadow: inset 0 8px 10px rgba(255, 255, 255, 0.32);
+    }
+
+    .chart {
+      position: absolute;
+      left: 38px;
+      bottom: 76px;
+      width: 148px;
+      height: 148px;
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.38);
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(20px);
+      transform: rotate(-4deg);
+    }
+
+    .bars {
+      position: absolute;
+      left: 30px;
+      bottom: 32px;
+      display: flex;
+      align-items: end;
+      gap: 9px;
+    }
+
+    .bars i {
+      width: 18px;
+      display: block;
+      border-radius: 6px 6px 2px 2px;
+      background: linear-gradient(180deg, #7bbdff, #1470ff);
+      box-shadow: inset 0 5px 8px rgba(255, 255, 255, 0.42);
+    }
+
+    .bars i:nth-child(1) { height: 42px; }
+    .bars i:nth-child(2) { height: 68px; }
+    .bars i:nth-child(3) { height: 92px; }
+
+    .trend {
+      position: absolute;
+      left: 27px;
+      top: 40px;
+      width: 92px;
+      height: 56px;
+      border-left: 8px solid #5aa6ff;
+      border-top: 8px solid #5aa6ff;
+      transform: skew(-23deg) rotate(34deg);
+      filter: drop-shadow(0 8px 8px rgba(24, 104, 245, 0.2));
+    }
+
+    .planet {
+      position: absolute;
+      right: 58px;
+      top: 26px;
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 36% 28%, #bde7ff, #2e7dff 70%);
+      box-shadow: 0 16px 28px rgba(31, 110, 255, 0.24), inset -10px -12px 18px rgba(11, 73, 198, 0.2);
+      transform: rotate(20deg);
+    }
+
+    .planet::after {
+      content: "";
+      position: absolute;
+      left: -20px;
+      top: 28px;
+      width: 118px;
+      height: 22px;
+      border: 5px solid rgba(42, 122, 255, 0.7);
+      border-left-color: rgba(160, 211, 255, 0.82);
+      border-radius: 50%;
+      transform: rotate(16deg);
+    }
+
+    .feature-strip,
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.34);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), var(--shadow);
+      backdrop-filter: blur(22px);
+    }
+
+    .feature-strip {
+      min-height: 158px;
+      padding: 34px 34px;
+      align-items: center;
+    }
+
+    .feature {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .bubble {
+      width: 64px;
+      height: 64px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(213, 232, 255, 0.42));
+      color: var(--blue);
+      box-shadow: inset 0 1px 0 #fff, 0 14px 30px rgba(63, 125, 222, 0.16);
+      font-size: 28px;
+      font-weight: 950;
+    }
+
+    .feature h3,
+    .course h3 {
+      margin: 0;
+      color: #10213b;
+      font-size: 20px;
+      line-height: 1.2;
+      font-weight: 950;
+    }
+
+    .feature p,
+    .course p,
+    .course li,
+    .stat p {
+      margin: 0;
+      color: #667996;
+      line-height: 1.6;
+      font-weight: 700;
+    }
+
+    .courses-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 58px 0 26px;
+    }
+
+    .courses-head h2 {
+      margin: 0;
+      color: #0a1d39;
+      font-size: 28px;
+      line-height: 1.1;
+      font-weight: 950;
+    }
+
+    .more {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #7b8aa2;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .course {
+      position: relative;
+      min-height: 230px;
+      overflow: hidden;
+      padding: 32px 28px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background:
+        radial-gradient(circle at 76% 52%, var(--glow), transparent 22%),
+        rgba(255, 255, 255, 0.44);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86), 0 20px 44px rgba(73, 123, 207, 0.13);
+      backdrop-filter: blur(20px);
+    }
+
+    .course.primary-card { --accent: #22bd80; --glow: rgba(40, 214, 149, 0.28); }
+    .course.middle-card { --accent: #287bff; --glow: rgba(40, 123, 255, 0.22); }
+    .course.high-card { --accent: #9b50ff; --glow: rgba(155, 80, 255, 0.2); }
+
+    .course h3 {
+      color: var(--accent);
+      font-size: 25px;
+    }
+
+    .course p {
+      margin-top: 8px;
+    }
+
+    .course ul {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0 0;
+    }
+
+    .course li {
+      position: relative;
+      padding-left: 21px;
+      font-size: 15px;
+    }
+
+    .course li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 950;
+    }
+
+    .course-object {
+      position: absolute;
+      right: 46px;
+      top: 76px;
+      width: 90px;
+      height: 104px;
+      transform: rotate(4deg);
+      filter: drop-shadow(0 18px 24px color-mix(in srgb, var(--accent), transparent 72%));
+    }
+
+    .bag {
+      border-radius: 16px 16px 20px 20px;
+      background: linear-gradient(145deg, #94f0bc, #2ecb84);
+      box-shadow: inset 0 12px 18px rgba(255, 255, 255, 0.34);
+    }
+
+    .bag::before {
+      content: "";
+      position: absolute;
+      left: 25px;
+      top: -16px;
+      width: 38px;
+      height: 28px;
+      border: 8px solid #37d290;
+      border-bottom: 0;
+      border-radius: 24px 24px 0 0;
+    }
+
+    .notebook {
+      border-radius: 12px;
+      background: linear-gradient(145deg, #7bb5ff, #2b78f5);
+      box-shadow: inset 0 12px 18px rgba(255, 255, 255, 0.34);
+    }
+
+    .notebook::before {
+      content: "↗";
+      position: absolute;
+      left: 26px;
+      top: 29px;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.38);
+      color: #0f65f2;
+      font-size: 24px;
+      font-weight: 950;
+    }
+
+    .tablet {
+      border-radius: 13px;
+      background: linear-gradient(145deg, #c68dff, #9552ff);
+      box-shadow: inset 0 12px 18px rgba(255, 255, 255, 0.34);
+    }
+
+    .tablet::before,
+    .tablet::after {
+      content: "";
+      position: absolute;
+      left: 22px;
+      right: 18px;
+      height: 7px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .tablet::before { top: 30px; }
+    .tablet::after { top: 51px; }
+
+    .round-arrow {
+      position: absolute;
+      right: 22px;
+      bottom: 22px;
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--accent);
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .stats {
+      margin-top: 42px;
+      min-height: 132px;
+      padding: 28px 36px;
+      align-items: center;
+    }
+
+    .stat {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--blue-deep);
+      font-size: 31px;
+      line-height: 1;
+      font-weight: 950;
+    }
+
+    .stat p {
+      margin-top: 8px;
+      color: #324664;
+      font-size: 15px;
+    }
+
+    @media (max-width: 980px) {
+      .page {
+        padding: 14px 18px 34px;
+      }
+
+      .nav {
+        height: auto;
+        flex-wrap: wrap;
+        gap: 14px;
+        padding: 14px;
+      }
+
+      .links {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 12px;
+        overflow-x: auto;
+        font-size: 14px;
+      }
+
+      .links a {
+        white-space: nowrap;
+        padding: 9px 0;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: 0;
+        padding-top: 36px;
+      }
+
+      .scene {
+        min-height: 355px;
+        margin-top: 20px;
+        transform: scale(0.9);
+        transform-origin: center top;
+      }
+
+      .feature-strip,
+      .stats,
+      .course-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-strip {
+        padding: 24px;
+      }
+
+      .course {
+        min-height: 220px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .brand {
+        font-size: 20px;
+      }
+
+      .logo {
+        width: 38px;
+        height: 38px;
+        font-size: 21px;
+      }
+
+      .nav-actions .icon-btn {
+        display: none;
+      }
+
+      .login {
+        min-width: 88px;
+      }
+
+      h1 {
+        font-size: 52px;
+      }
+
+      .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .primary,
+      .secondary {
+        width: 100%;
+      }
+
+      .scene {
+        min-height: 300px;
+        transform: scale(0.72);
+        margin-left: -62px;
+        margin-right: -62px;
+      }
+
+      .glass-k12 {
+        right: 42px;
+      }
+
+      .chart {
+        left: 20px;
+      }
+
+      .courses-head {
+        margin-top: 38px;
+      }
+
+      .course-object {
+        right: 26px;
+        opacity: 0.82;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="shell">
+      <nav class="nav" aria-label="主导航">
+        <a class="brand" href="#">
+          <span class="logo" aria-hidden="true">🦉</span>
+          <span>老帅教育</span>
+        </a>
+        <div class="links">
+          <a class="active" href="#">首页</a>
+          <a href="#courses">课程体系</a>
+          <a href="#teachers">师资团队</a>
+          <a href="#results">学习成果</a>
+          <a href="#about">关于我们</a>
+        </div>
+        <div class="nav-actions">
+          <button class="icon-btn" aria-label="搜索">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"></circle>
+              <path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </button>
+          <button class="login">登录/注册</button>
+        </div>
+      </nav>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="tag"><span class="dot"></span>个性化学习 · 科学提分</div>
+          <h1>老帅教育<span>K12</span></h1>
+          <p class="headline">让每个孩子爱上学习，成就更好的自己</p>
+          <p class="lead">覆盖小学、初中、高中全学段，提供全科辅导与素质提升个性化学习方案，助力孩子全面成长</p>
+          <div class="hero-actions">
+            <a class="primary" href="#trial">免费试听课 <span class="small-arrow">→</span></a>
+            <a class="secondary" href="#courses">了解课程体系</a>
+          </div>
+        </div>
+
+        <div class="scene" aria-label="K12 教育视觉图">
+          <div class="planet"></div>
+          <div class="glass-k12"><strong>K12</strong></div>
+          <div class="chart">
+            <div class="trend"></div>
+            <div class="bars"><i></i><i></i><i></i></div>
+          </div>
+          <div class="cap"></div>
+          <div class="book-stack">
+            <span class="book one"></span>
+            <span class="book two"></span>
+            <span class="book three"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature-strip" id="teachers" aria-label="核心优势">
+        <article class="feature">
+          <div class="bubble">▰</div>
+          <div>
+            <h3>个性化学习</h3>
+            <p>因材施教，量身定制<br>专属学习方案</p>
+          </div>
+        </article>
+        <article class="feature">
+          <div class="bubble" style="color:#21bf90">✓</div>
+          <div>
+            <h3>优质师资</h3>
+            <p>严选名师团队<br>教学经验丰富</p>
+          </div>
+        </article>
+        <article class="feature">
+          <div class="bubble" style="color:#805cff">▮▮▮</div>
+          <div>
+            <h3>科学体系</h3>
+            <p>系统化课程体系<br>阶梯式提升</p>
+          </div>
+        </article>
+        <article class="feature">
+          <div class="bubble" style="color:#ff8a4c">♥</div>
+          <div>
+            <h3>全程陪伴</h3>
+            <p>班主任全程跟踪<br>贴心服务</p>
+          </div>
+        </article>
+      </section>
+
+      <section id="courses">
+        <div class="courses-head">
+          <h2>课程体系</h2>
+          <a class="more" href="#">查看全部课程 <span>›</span></a>
+        </div>
+        <div class="course-grid">
+          <article class="course primary-card">
+            <h3>小学课程</h3>
+            <p>1-6年级全科辅导</p>
+            <ul>
+              <li>同步巩固</li>
+              <li>思维训练</li>
+              <li>习惯培养</li>
+            </ul>
+            <div class="course-object bag"></div>
+            <a class="round-arrow" href="#" aria-label="小学课程">→</a>
+          </article>
+
+          <article class="course middle-card">
+            <h3>初中课程</h3>
+            <p>7-9年级全科提升</p>
+            <ul>
+              <li>知识梳理</li>
+              <li>方法突破</li>
+              <li>中考冲刺</li>
+            </ul>
+            <div class="course-object notebook"></div>
+            <a class="round-arrow" href="#" aria-label="初中课程">→</a>
+          </article>
+
+          <article class="course high-card">
+            <h3>高中课程</h3>
+            <p>高一高二高三全科突破</p>
+            <ul>
+              <li>高考考点</li>
+              <li>专题突破</li>
+              <li>冲刺提分</li>
+            </ul>
+            <div class="course-object tablet"></div>
+            <a class="round-arrow" href="#" aria-label="高中课程">→</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="stats" id="results" aria-label="学习成果">
+        <article class="stat">
+          <div class="bubble">♟</div>
+          <div><strong>10000+</strong><p>在读学员</p></div>
+        </article>
+        <article class="stat">
+          <div class="bubble">◆</div>
+          <div><strong>200+</strong><p>优秀教师</p></div>
+        </article>
+        <article class="stat">
+          <div class="bubble" style="color:#ff9f3f">★</div>
+          <div><strong>95%</strong><p>家长满意度</p></div>
+        </article>
+        <article class="stat">
+          <div class="bubble" style="color:#7a62ff">↗</div>
+          <div><strong>300+</strong><p>校区覆盖城市</p></div>
+        </article>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
